@@ -22,12 +22,13 @@ import { videoToAudioExtracter } from "./Video Tools/video_to_audio_extracter.js
 import { videoToGifConverter } from "./Video Tools/video_to_gif_converter.js"; //video to gif converter [any video format]
 import { videoToThumbnail } from "./Video Tools/video_to_thumbnail_generator.js"; //video to thumbnail generator [any video format]
 import { covertToWebmFormat } from "./Video Tools/convert_video_to_webm_video_format.js"; //video format converter (any video format to webm format)
+import { convertWebmToMp4Format } from "./Video Tools/convert_webm_to_mp4_video_format.js"; //video format converter (webm format to mp4 format)
 
 
 // Input and Output Paths
 
 const fileInputPath =
-  "C:\\Users\\Assassin\\Downloads\\"; //Change as per requirement
+  "C:\\Users\\Assassin\\Desktop\\TRON LABZ\\Tron Labz Projects\\Tools\\input\\"; //Change as per requirement
 // C:\\Users\\Assassin\\Desktop\\TRON LABZ\\Tron Labz Projects\\Tools\\input\\
 
 const fileOuptutPath =
@@ -45,7 +46,7 @@ const imageConvertFromType = ".png"; //Change as per requirement
 const imageConvertToType = ".webp"; //Change as per requirement options: .avif, .webp, .ico
 
 // convertMultipleImagesToAVIF(fileInputPath, fileOuptutPath, imageConvertFromType, imageConvertToType);
-convertMultipleImagesToWEBP(fileInputPath, fileOuptutPath, imageConvertFromType, imageConvertToType);
+// convertMultipleImagesToWEBP(fileInputPath, fileOuptutPath, imageConvertFromType, imageConvertToType);
 // convertMultipleImagesToICO(fileInputPath, fileOuptutPath, imageConvertFromType, imageConvertToType);
 
 /* 
@@ -106,7 +107,7 @@ ________________________________________________________________________________
 const inputVideoFormatType = ".mp4"; //Change as per requirement
 
 
-// compressVideo(fileInputPath, fileOuptutPath, inputVideoFormatType);
+compressVideo(fileInputPath, fileOuptutPath, inputVideoFormatType);
 
 /* 
   Function for video frame cropping
@@ -157,3 +158,12 @@ const thumbnailConfig = {
 */
 
 // covertToWebmFormat(fileInputPath, fileOuptutPath, inputVideoFormatType);
+
+
+/* 
+
+  Function for video format conversion (Webm format) to Mp4 format
+
+*/
+
+// convertWebmToMp4Format(fileInputPath, fileOuptutPath);

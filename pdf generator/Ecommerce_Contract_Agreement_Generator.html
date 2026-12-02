@@ -1,0 +1,3058 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-commerce Website Development Agreement - Tron Labz</title>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+
+      :root {
+        --primary: #0f4c5c;
+        --primary-dark: #08313c;
+        --secondary: #ffc81e;
+        --light: #f4f7f6;
+        --border: #d9e4e2;
+        --text: #1a1a1a;
+        --muted: #5d6b6e;
+        --danger: #d62828;
+        --warning: #f77f00;
+        --success: #2a9d8f;
+        --white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        text-align: justify;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: #d8d8d8;
+        color: var(--text);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        background: white;
+        margin: 8mm auto;
+        padding: 20mm;
+        position: relative;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .page:not(:last-child) {
+        page-break-after: always;
+      }
+
+      /* Control Panel */
+      .control-panel {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        width: 280px;
+      }
+
+      .control-panel h3 {
+        font-size: 16px;
+        margin-bottom: 14px;
+        color: var(--primary);
+        border-bottom: 2px solid var(--light);
+        padding-bottom: 8px;
+      }
+
+      .control-btn {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 10px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 700;
+        cursor: pointer;
+        font-size: 13px;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .btn-edit {
+        background: var(--secondary);
+        color: white;
+      }
+
+      .btn-edit:hover {
+        background: #c85611;
+        transform: translateY(-2px);
+      }
+
+      .btn-edit.active {
+        background: var(--success);
+      }
+
+      .btn-select-all {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-select-all:hover {
+        background: var(--primary-dark);
+      }
+
+      .btn-deselect-all {
+        background: #666;
+        color: white;
+      }
+
+      .btn-deselect-all:hover {
+        background: #444;
+      }
+
+      @media print {
+        body {
+          background: white;
+        }
+
+        .page {
+          margin: 0;
+          box-shadow: none;
+          width: 210mm;
+          min-height: 297mm;
+          page-break-after: always;
+          padding: 15mm;
+        }
+
+        @page {
+          size: A4;
+          margin: 0;
+        }
+
+        .no-print {
+          display: none !important;
+        }
+
+        .control-panel {
+          display: none !important;
+        }
+
+        .section-checkbox {
+          display: none !important;
+        }
+
+        .div-checkbox {
+          display: none !important;
+        }
+
+        .item-checkbox {
+          display: none !important;
+        }
+
+        /* Hide unchecked sections */
+        .section-container:has(.section-checkbox:not(:checked)) {
+          display: none !important;
+        }
+
+        .div-container:has(.div-checkbox:not(:checked)) {
+          display: none !important;
+        }
+
+        .clause-item:has(.item-checkbox:not(:checked)) {
+          display: none !important;
+        }
+
+        .list-item:has(.item-checkbox:not(:checked)) {
+          display: none !important;
+        }
+
+        .table-row:has(.item-checkbox:not(:checked)) {
+          display: none !important;
+        }
+      }
+
+      /* Checkbox Styling */
+      .section-checkbox,
+      .item-checkbox,
+      .div-checkbox {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        margin-right: 8px;
+        accent-color: var(--secondary);
+        flex-shrink: 0;
+      }
+
+      .section-container {
+        position: relative;
+        margin-bottom: 24px;
+      }
+      .div-container {
+        position: relative;
+        margin-bottom: 12px;
+      }
+
+      .section-header-with-checkbox {
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .clause-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 16px;
+      }
+
+      .list-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 10px;
+      }
+
+      .table-row {
+        display: flex;
+        align-items: center;
+      }
+
+      .editable {
+        outline: none;
+        min-height: 18px;
+        display: inline-block;
+        padding: 2px 4px;
+        color: var(--text);
+        transition: all 0.2s ease;
+      }
+
+      .editable.block {
+        display: block;
+        min-height: 24px;
+        width: 100%;
+      }
+
+      /* Edit Mode Styles */
+      body.edit-mode .editable {
+        border-bottom: 1px dashed #b6c5c2;
+        background: #fffbf5;
+        border-radius: 3px;
+      }
+
+      body.edit-mode .editable:hover {
+        background: #fff7ed;
+        border-bottom-color: var(--secondary);
+      }
+
+      body.edit-mode .editable:focus {
+        background: #fff7ed;
+        border-bottom-color: var(--secondary);
+        box-shadow: 0 0 0 2px rgba(227, 100, 20, 0.1);
+      }
+
+      h1 {
+        font-size: 36px;
+        line-height: 1.1;
+        color: var(--primary);
+        font-weight: 900;
+        margin-bottom: 16px;
+        letter-spacing: -1px;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        font-size: 22px;
+        color: var(--primary);
+        font-weight: 850;
+        margin-bottom: 14px;
+        letter-spacing: -0.3px;
+        border-bottom: 2px solid var(--secondary);
+        padding-bottom: 8px;
+      }
+
+      h3 {
+        font-size: 16px;
+        color: var(--primary);
+        font-weight: 800;
+        margin-bottom: 10px;
+      }
+
+      h4 {
+        font-size: 14px;
+        color: var(--text);
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+
+      p {
+        font-size: 12.5px;
+        line-height: 1.7;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+
+      .highlight {
+        color: var(--secondary);
+        font-weight: 700;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 3px solid var(--primary);
+        padding-bottom: 16px;
+        margin-bottom: 24px;
+      }
+
+      .logo-container img {
+        width: 8rem;
+        height: 4.8rem;
+        object-fit: contain;
+      }
+
+      .tagline {
+        font-size: 9px;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: var(--secondary);
+        font-weight: 700;
+        margin-top: 4px;
+      }
+
+      .doc-tag {
+        background: var(--primary);
+        color: white;
+        padding: 8px 18px;
+        border-radius: 30px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      /* Contract Specific Styles */
+      .contract-title {
+        text-align: center;
+        margin: 40px 0 30px 0;
+      }
+
+      .parties-section {
+        background: var(--light);
+        border-left: 4px solid var(--secondary);
+        border-radius: 8px;
+        padding: 18px;
+        margin: 16px 0;
+      }
+
+      .party-block {
+        margin-bottom: 20px;
+      }
+
+      .party-block:last-child {
+        margin-bottom: 0;
+      }
+
+      .party-label {
+        font-weight: 800;
+        color: var(--primary);
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 10px;
+      }
+
+      .party-details {
+        padding-left: 16px;
+      }
+
+      .detail-row {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 12px;
+        margin-bottom: 8px;
+        font-size: 12.5px;
+      }
+
+      .detail-label {
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .detail-value {
+        color: var(--text);
+      }
+
+      /* Clause Boxes */
+      .clause-box {
+        background: white;
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--primary);
+        border-radius: 6px;
+        padding: 14px;
+        margin-bottom: 14px;
+      }
+
+      .clause-number {
+        display: inline-block;
+        background: var(--secondary);
+        color: white;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 28px;
+        font-weight: 800;
+        font-size: 13px;
+        margin-right: 10px;
+        flex-shrink: 0;
+      }
+
+      .clause-content {
+        flex: 1;
+      }
+
+      .clause-title {
+        font-weight: 800;
+        font-size: 14px;
+        color: var(--primary);
+        margin-bottom: 8px;
+      }
+
+      .clause-text {
+        font-size: 12.5px;
+        line-height: 1.7;
+        color: var(--text);
+      }
+
+      /* Timeline */
+      .timeline {
+        margin: 20px 0;
+      }
+
+      .timeline-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .timeline-item:last-child {
+        border-bottom: none;
+      }
+
+      .timeline-phase {
+        min-width: 160px;
+        font-weight: 800;
+        color: var(--primary);
+        font-size: 13px;
+      }
+
+      .timeline-duration {
+        flex: 1;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* Lists */
+      .bullet-list {
+        margin: 12px 0;
+        padding-left: 20px;
+      }
+
+      .bullet-item {
+        margin-bottom: 8px;
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: var(--text);
+      }
+
+      /* Warning/Important Boxes */
+      .important-box {
+        background: #fff9f0;
+        border-left: 4px solid var(--warning);
+        border-radius: 6px;
+        padding: 14px;
+        margin: 16px 0;
+      }
+
+      .important-box h4 {
+        color: var(--warning);
+        margin-bottom: 8px;
+      }
+
+      /* Signature Section */
+      .signature-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+
+      .signature-block {
+        border-top: 2px solid var(--border);
+        padding-top: 12px;
+      }
+
+      .signature-label {
+        font-weight: 700;
+        font-size: 12px;
+        color: var(--primary);
+        margin-bottom: 30px;
+      }
+
+      .signature-field {
+        border-bottom: 1px solid var(--text);
+        min-height: 24px;
+        margin-bottom: 6px;
+      }
+
+      .field-label {
+        font-size: 10px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* Footer */
+      .footer-note {
+        margin-top: auto;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        font-size: 9px;
+        color: var(--muted);
+      }
+
+      /* Exclusion List */
+      .exclusion-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin: 12px 0;
+      }
+
+      .exclusion-item {
+        background: #fff5f5;
+        border-left: 3px solid var(--danger);
+        padding: 8px 12px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      /* Payment Structure */
+      .payment-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 14px;
+        margin: 20px 0;
+      }
+
+      .payment-card {
+        background: var(--light);
+        border-top: 4px solid var(--secondary);
+        border-radius: 8px;
+        padding: 16px;
+        text-align: center;
+      }
+
+      .payment-percentage {
+        font-size: 24px;
+        font-weight: 900;
+        color: var(--primary);
+        margin-bottom: 8px;
+      }
+
+      .payment-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        text-align: center !important;
+      }
+
+      .payment-desc {
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 6px;
+        text-align: center !important;
+      }
+
+      /* ── DIVIDER ── */
+      .divider {
+        border: none;
+        border-top: 1px dashed var(--border);
+        margin: 24px 0;
+      }
+
+      /* ── PLAN CARDS ── */
+      .plan-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 14px;
+        margin-top: 16px;
+      }
+
+      .plan-card {
+        border: 2px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .plan-card.highlight {
+        border-color: var(--secondary);
+        box-shadow: 0 4px 20px rgba(227, 100, 20, 0.15);
+      }
+
+      .plan-head {
+        background: var(--light);
+        padding: 14px;
+        text-align: center !important;
+      }
+      .plan-card.highlight .plan-head {
+        background: var(--secondary);
+        color: white;
+      }
+
+      .plan-name {
+        font-size: 13px;
+        font-weight: 900 !important;
+        text-transform: uppercase;
+        letter-spacing: 0.5px !important;
+        color: var(--primary);
+        margin-bottom: 4px;
+      }
+      .plan-card.highlight .plan-name {
+        color: white;
+      }
+
+      .plan-price {
+        font-size: 26px;
+        font-weight: 900;
+        color: var(--primary);
+        line-height: 1.1;
+      }
+      .plan-card.highlight .plan-price {
+        color: white;
+      }
+
+      .plan-period {
+        font-size: 10px;
+        color: var(--muted);
+        font-weight: 600;
+        margin-top: 3px !important;
+        text-align: center !important;
+      }
+      .plan-card.highlight .plan-period {
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .plan-body {
+        padding: 12px 10px;
+      }
+
+      .plan-feature {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin-bottom: 8px;
+        font-size: 11.5px;
+        color: var(--text);
+        line-height: 1.5 !important;
+        /* text-align: left !important;   */
+      }
+      .plan-feature::before {
+        content: "✓";
+        color: var(--success);
+        font-weight: 900 !important;
+        font-size: 11px;
+        flex-shrink: 0;
+        margin-top: 1px !important;
+      }
+
+      /* Tag Annexure */
+
+      .tag {
+        display: inline-block;
+        font-size: 9.5px;
+        font-weight: 800;
+        padding: 2px 8px;
+        border-radius: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        margin-left: 6px;
+        vertical-align: middle;
+      }
+      .tag.popular {
+        background: #fef3e2;
+        color: var(--secondary);
+      }
+      .tag.best {
+        background: #e8f5e9;
+        color: var(--success);
+      }
+      .tag.new {
+        background: #e3f2fd;
+        color: #1565c0;
+      }
+
+      /* ── NOTES BOX ── */
+      .note-box {
+        background: #fff9f0;
+        border-left: 4px solid var(--warning);
+        border-radius: 6px;
+        padding: 12px 14px;
+        margin-top: 8px;
+        font-size: 12px;
+        color: var(--text);
+        line-height: 1.6;
+      }
+      .note-box strong {
+        color: var(--warning);
+      }
+
+      .info-box {
+        background: var(--light);
+        border-left: 4px solid var(--primary);
+        border-radius: 6px;
+        padding: 12px 14px;
+        margin-top: 16px;
+        font-size: 12px;
+        color: var(--text);
+        line-height: 1.6;
+      }
+      /* ── PRICING TABLE ── */
+      .price-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 14px;
+        font-size: 12px;
+        table-layout: fixed; /* Ensures equal column widths */
+      }
+
+      .price-table thead tr {
+        background: var(--primary, #333);
+        color: white;
+      }
+
+      .price-table th {
+        padding: 12px 10px;
+        text-align: center;
+        font-weight: 800;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        border: none;
+      }
+
+      .price-table td {
+        padding: 12px 10px;
+        /* Changed to middle for better visual alignment with checkmarks */
+        vertical-align: middle;
+        color: var(--text, #333);
+        text-align: center; /* Centers all data */
+      }
+      .price-table tr {
+        border-bottom: 1px solid #efefef;
+      }
+
+      /* Align the first column to the left for readability, 
+   or keep it centered if you prefer */
+      .price-table td:first-child,
+      .price-table th:first-child {
+        text-align: left;
+      }
+
+      /* ── GROUP HEADER FIX ── */
+      .group-header td {
+        background: #eef3f4 !important;
+        font-weight: 800;
+        color: var(--primary, #2c3e50);
+        font-size: 12px;
+        padding: 10px;
+        /* Ensure no flex or float is breaking the table layout */
+        display: table-cell;
+      }
+
+      /* ── SIGNATURE STRIP ── */
+      .sign-strip {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-top: 36px;
+      }
+      .sign-block {
+        border-top: 2px solid var(--border);
+        padding-top: 10px;
+      }
+      .sign-label {
+        font-size: 10px;
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 26px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .sign-field {
+        border-bottom: 1px solid var(--text);
+        min-height: 20px;
+        margin-bottom: 6px;
+      }
+      .sign-field-label {
+        font-size: 9.5px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- CONTROL PANEL -->
+    <div class="control-panel no-print">
+      <h3>Contract Controls</h3>
+
+      <button class="control-btn btn-edit" onclick="toggleEditMode()">
+        ✏️ Enable Edit Mode
+      </button>
+
+      <button class="control-btn btn-select-all" onclick="selectAll()">
+        ✓ Select All Sections
+      </button>
+
+      <button class="control-btn btn-deselect-all" onclick="deselectAll()">
+        ✗ Deselect All
+      </button>
+
+      <div
+        style="
+          margin-top: 20px;
+          padding-top: 16px;
+          border-top: 2px solid var(--light);
+        "
+      >
+        <p
+          style="
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.5;
+            margin: 0;
+          "
+        >
+          <strong>Instructions:</strong><br />
+          • Click checkboxes to include/exclude sections<br />
+          • Enable edit mode to customize text<br />
+          • Press Ctrl+P to print as PDF
+        </p>
+      </div>
+    </div>
+
+    <!-- Page 1: Details -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">
+          Agreement Title & Parties
+        </h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">Legal Agreement</div>
+      </div>
+      <div class="contract-title">
+        <h1 class="editable" contenteditable="true">
+          E-commerce Website<br />Development Agreement
+        </h1>
+        <p
+          class="editable block"
+          contenteditable="true"
+          style="text-align: center; font-size: 11px; color: var(--muted)"
+        >
+          This agreement is entered into on <strong>[DATE]</strong>
+        </p>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h2 style="margin: 0">Parties Involved</h2>
+        </div>
+        <div class="parties-section">
+          <div class="party-block">
+            <div class="party-label">Service Provider</div>
+            <div class="party-details">
+              <div class="detail-row">
+                <div class="detail-label">Company Name:</div>
+                <div class="detail-value editable" contenteditable="true">
+                  Tron Labz
+                </div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">Address:</div>
+                <div class="detail-value editable" contenteditable="true">
+                  E Block, Shastri Park, Delhi 110053
+                </div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">Email:</div>
+                <div class="detail-value editable" contenteditable="true">
+                  support@tronlabz.com
+                </div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">Phone:</div>
+                <div class="detail-value editable" contenteditable="true">
+                  +91 95400 43695
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="party-block">
+            <div class="party-label">Client</div>
+            <div class="party-details">
+              <div class="detail-row">
+                <div class="detail-label">Company Name:</div>
+                <div class="detail-value editable" contenteditable="true">
+                  [Client Company Name]
+                </div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">Address:</div>
+                <div class="detail-value editable" contenteditable="true">
+                  [Client Address]
+                </div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">Email:</div>
+                <div class="detail-value editable" contenteditable="true">
+                  [Client Email]
+                </div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">Phone:</div>
+                <div class="detail-value editable" contenteditable="true">
+                  [Client Phone]
+                </div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">Tax / GST No.:</div>
+                <div class="detail-value editable" contenteditable="true">
+                  [Client Tax ID]
+                </div>
+              </div>
+            </div>
+          </div>
+          <p
+            class="editable block"
+            contenteditable="true"
+            style="font-size: 12px; font-style: italic"
+          >
+            All pricing is quoted in <strong>Indian Rupees (INR ₹)</strong> and
+            is exclusive of GST / applicable taxes, unless stated otherwise.
+          </p>
+          <p
+            class="editable block"
+            contenteditable="true"
+            style="font-size: 12px; font-style: italic; margin: 0"
+          >
+            Collectively referred to as <strong>"Parties"</strong>
+          </p>
+        </div>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h2 style="margin: 0">Project Overview</h2>
+        </div>
+        <p class="editable block" contenteditable="true" >
+          The Client hereby appoints Tron Labz to design, develop, configure,
+          test and launch an online store (the "Store") that allows the Client
+          to list products, accept online orders and payments, and manage
+          fulfilment.
+        </p>
+        <p class="editable block" contenteditable="true">
+          The purpose of this project is to deliver a secure, fast and
+          conversion-focused e-commerce website that supports the Client's sales
+          objectives. Store platform:
+          <strong>[Shopify / WooCommerce / Custom Next.js + Node.js]</strong>.
+          Approximate catalogue size: <strong>[__] products</strong>.
+        </p>
+      </div>
+      <div class="footer-note">
+        <span>Page 1 — Agreement Title & Parties</span><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page 2: Scope of work -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">
+          Scope of Work: Storefront & Catalogue
+        </h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">Scope Details</div>
+      </div>
+      <h2>Scope of Work</h2>
+      <p class="editable block" contenteditable="true">
+        This section defines the services included in this Agreement and
+        protects both parties from scope creep.
+      </p>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Included Services</h3>
+        </div>
+        <h4 style="margin: 18px 0 10px">Storefront Design</h4>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Custom e-commerce UI/UX aligned with brand identity
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Mobile-first responsive layouts for all devices
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Homepage with featured products, offers and trust elements
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Category, collection and product listing page templates
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Product detail page template (gallery, variants, reviews area)
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Navigation, search and filter structure for easy product discovery
+            </p>
+          </div>
+        </div>
+        <h4 style="margin: 18px 0 10px">Catalogue & Product Management</h4>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Product catalogue structure (categories, collections, tags,
+              attributes)
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Product variants setup (size, colour, etc.) and SKU management
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Inventory tracking and low-stock settings
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Upload of up to <strong>[__]</strong> client-provided products
+              (bulk import where supported)
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Discount codes, sale pricing and basic promotional banners
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Product image optimization and compression
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>Page 2 — Scope of Work: Storefront & Catalogue</span
+        ><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page 3: Scope - Checkout, Payment & orders -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">
+          Scope of Work: Checkout, Payments & Orders
+        </h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">Scope Details</div>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Included Services (continued)</h3>
+        </div>
+        <h4 style="margin: 18px 0 10px">Cart, Checkout & Payments</h4>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Shopping cart, wishlist and streamlined checkout (guest and
+              registered)
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Integration of
+              <strong>[Razorpay / Stripe / PayPal / Other]</strong> payment
+              gateway
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Support for UPI, cards, net banking and wallets as enabled by the
+              gateway
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Cash on Delivery (COD) option, if required
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Order confirmation pages and automated transactional emails
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Coupon and gift-code application at checkout
+            </p>
+          </div>
+        </div>
+        <h4 style="margin: 18px 0 10px">Shipping, Tax & Orders</h4>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Shipping zones, rates and delivery-time rules
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Integration of
+              <strong>[Shiprocket / Delhivery / Other]</strong> shipping partner
+              (one)
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              GST / VAT / sales-tax configuration based on information supplied
+              by the Client
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Order management workflow (processing, shipped, delivered,
+              cancelled, refunded)
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Invoice / packing-slip generation where supported by the platform
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>Page 3 — Scope of Work: Checkout, Payments & Orders</span
+        ><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page 4: Scope - SEO -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">
+          Scope of Work: Accounts, SEO & Deployment
+        </h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">Scope Details</div>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Included Services (continued)</h3>
+        </div>
+        <h4 style="margin: 18px 0 10px">Customer Accounts & Admin</h4>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Customer registration, login, order history and saved addresses
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Admin dashboard for products, orders, customers and discounts
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Admin user roles and permissions (up to
+              <strong>[__]</strong> users)
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              One training session (video call) and written/recorded admin guide
+            </p>
+          </div>
+        </div>
+        <h4 style="margin: 18px 0 10px">SEO & Analytics</h4>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Meta titles/descriptions for key pages and product-page templates
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              XML sitemap, robots.txt and clean URL structure
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Product schema markup (price, availability, reviews)
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Google Analytics 4 and e-commerce event tracking setup
+            </p>
+          </div>
+        </div>
+        <h4 style="margin: 18px 0 10px">Testing & Deployment</h4>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Test orders, payment, refund and email-flow testing before launch
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Hosting deployment, domain/DNS configuration and SSL certificate
+              installation
+            </p>
+          </div>
+        </div>
+        <div class="list-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div style="flex: 1">
+            <p class="editable" contenteditable="true">
+              Website speed optimization and security configuration
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>Page 4 — Scope of Work: Accounts, SEO & Deployment</span
+        ><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page 5: Explicit Exclusions -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">Explicit Exclusions</h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">Exclusions</div>
+      </div>
+      <h2>Explicit Exclusions</h2>
+      <div class="important-box">
+        <h4>Important Notice</h4>
+        <p class="editable block" contenteditable="true" style="margin: 0">
+          The following are NOT included in this Agreement unless separately
+          agreed in writing with revised scope and pricing.
+        </p>
+      </div>
+      <div class="exclusion-grid">
+        <div class="item-wrap" style="display: flex; align-items: center">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div
+            class="exclusion-item editable"
+            style="flex: 1"
+            contenteditable="true"
+          >
+            Product Photography / Photoshoots
+          </div>
+        </div>
+        <div class="item-wrap" style="display: flex; align-items: center">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div
+            class="exclusion-item editable"
+            style="flex: 1"
+            contenteditable="true"
+          >
+            Copywriting & Product Descriptions
+          </div>
+        </div>
+        <div class="item-wrap" style="display: flex; align-items: center">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div
+            class="exclusion-item editable"
+            style="flex: 1"
+            contenteditable="true"
+          >
+            Logo Design & Branding Strategy
+          </div>
+        </div>
+        <div class="item-wrap" style="display: flex; align-items: center">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div
+            class="exclusion-item editable"
+            style="flex: 1"
+            contenteditable="true"
+          >
+            Ongoing SEO Campaigns
+          </div>
+        </div>
+        <div class="item-wrap" style="display: flex; align-items: center">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div
+            class="exclusion-item editable"
+            style="flex: 1"
+            contenteditable="true"
+          >
+            Paid Advertising (Google / Meta)
+          </div>
+        </div>
+        <div class="item-wrap" style="display: flex; align-items: center">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div
+            class="exclusion-item editable"
+            style="flex: 1"
+            contenteditable="true"
+          >
+            Marketplace Integration (Amazon, Flipkart, etc.)
+          </div>
+        </div>
+        <div class="item-wrap" style="display: flex; align-items: center">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div
+            class="exclusion-item editable"
+            style="flex: 1"
+            contenteditable="true"
+          >
+            ERP / Accounting / POS Integration
+          </div>
+        </div>
+        <div class="item-wrap" style="display: flex; align-items: center">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div
+            class="exclusion-item editable"
+            style="flex: 1"
+            contenteditable="true"
+          >
+            Mobile App Development
+          </div>
+        </div>
+        <div class="item-wrap" style="display: flex; align-items: center">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div
+            class="exclusion-item editable"
+            style="flex: 1"
+            contenteditable="true"
+          >
+            Multi-vendor / Marketplace Functionality
+          </div>
+        </div>
+        <div class="item-wrap" style="display: flex; align-items: center">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div
+            class="exclusion-item editable"
+            style="flex: 1"
+            contenteditable="true"
+          >
+            Subscription / Recurring Billing
+          </div>
+        </div>
+        <div class="item-wrap" style="display: flex; align-items: center">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div
+            class="exclusion-item editable"
+            style="flex: 1"
+            contenteditable="true"
+          >
+            Multi-language & Multi-currency (unless listed)
+          </div>
+        </div>
+        <div class="item-wrap" style="display: flex; align-items: center">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div
+            class="exclusion-item editable"
+            style="flex: 1"
+            contenteditable="true"
+          >
+            Additional Payment Gateways / Shipping Partners
+          </div>
+        </div>
+        <div class="item-wrap" style="display: flex; align-items: center">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div
+            class="exclusion-item editable"
+            style="flex: 1"
+            contenteditable="true"
+          >
+            Product Data Entry beyond the agreed limit
+          </div>
+        </div>
+        <div class="item-wrap" style="display: flex; align-items: center">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div
+            class="exclusion-item editable"
+            style="flex: 1"
+            contenteditable="true"
+          >
+            Legal Policy Drafting (Privacy, Returns, T&C)
+          </div>
+        </div>
+        <div class="item-wrap" style="display: flex; align-items: center">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div
+            class="exclusion-item editable"
+            style="flex: 1"
+            contenteditable="true"
+          >
+            Payment Gateway & Platform Subscription Fees
+          </div>
+        </div>
+        <div class="item-wrap" style="display: flex; align-items: center">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div
+            class="exclusion-item editable"
+            style="flex: 1"
+            contenteditable="true"
+          >
+            Hosting & Domain Fees
+          </div>
+        </div>
+        <div class="item-wrap" style="display: flex; align-items: center">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div
+            class="exclusion-item editable"
+            style="flex: 1"
+            contenteditable="true"
+          >
+            Email / WhatsApp Marketing Automation
+          </div>
+        </div>
+        <div class="item-wrap" style="display: flex; align-items: center">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div
+            class="exclusion-item editable"
+            style="flex: 1"
+            contenteditable="true"
+          >
+            Unlimited Revisions & Post-Warranty Support
+          </div>
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>Page 5 — Explicit Exclusions</span><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page 6: Project Timeline -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">Project Timeline</h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">Timeline</div>
+      </div>
+      <h2>Project Timeline</h2>
+      <div class="important-box">
+        <h4>Important Notice</h4>
+        <p class="editable block" contenteditable="true" style="margin: 0">
+          Estimated project timeline: 6–10 weeks, depending on catalogue size,
+          content availability, feedback turnaround and payment-gateway
+          approval.
+        </p>
+      </div>
+      <div class="timeline">
+        <div class="table-row timeline-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div class="timeline-phase editable" contenteditable="true">
+            Discovery & Catalogue Planning
+          </div>
+          <div class="timeline-duration editable" contenteditable="true">
+            3 Days
+          </div>
+        </div>
+        <div class="table-row timeline-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div class="timeline-phase editable" contenteditable="true">
+            Wireframing
+          </div>
+          <div class="timeline-duration editable" contenteditable="true">
+            3 Days
+          </div>
+        </div>
+        <div class="table-row timeline-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div class="timeline-phase editable" contenteditable="true">
+            UI/UX Design
+          </div>
+          <div class="timeline-duration editable" contenteditable="true">
+            7–10 Days
+          </div>
+        </div>
+        <div class="table-row timeline-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div class="timeline-phase editable" contenteditable="true">
+            Storefront & Catalogue Development
+          </div>
+          <div class="timeline-duration editable" contenteditable="true">
+            12–15 Days
+          </div>
+        </div>
+        <div class="table-row timeline-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div class="timeline-phase editable" contenteditable="true">
+            Cart, Checkout, Payment & Shipping Integration
+          </div>
+          <div class="timeline-duration editable" contenteditable="true">
+            7–10 Days
+          </div>
+        </div>
+        <div class="table-row timeline-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div class="timeline-phase editable" contenteditable="true">
+            Product Upload, Testing & Revisions
+          </div>
+          <div class="timeline-duration editable" contenteditable="true">
+            5–7 Days
+          </div>
+        </div>
+        <div class="table-row timeline-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div class="timeline-phase editable" contenteditable="true">
+            Final Launch
+          </div>
+          <div class="timeline-duration editable" contenteditable="true">
+            1–2 Days
+          </div>
+        </div>
+        <div class="table-row timeline-item">
+          <input type="checkbox" class="item-checkbox" checked />
+          <div class="timeline-phase editable" contenteditable="true">
+            <strong>Total Duration</strong>
+          </div>
+          <div class="timeline-duration editable" contenteditable="true">
+            <strong>6–10 Weeks</strong>
+          </div>
+        </div>
+      </div>
+      <div class="note-box">
+        <h4>Gateway Approval Note</h4>
+        <p class="editable block" contenteditable="true" style="margin: 0">
+          Payment-gateway and shipping-partner KYC/approval is handled by third
+          parties and may take several days. Timeline is extended accordingly
+          and is not a delay by Tron Labz.
+        </p>
+      </div>
+      <div class="footer-note">
+        <span>Page 6 — Project Timeline</span><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page 7: Client Responsibilites -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">Client Responsibilities</h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">Responsibilities</div>
+      </div>
+      <h2>Client Responsibilities</h2>
+      <p class="editable block" contenteditable="true">
+        The Client agrees to fulfil the following responsibilities to ensure
+        timely project completion:
+      </p>
+      <div class="clause-item">
+        <input type="checkbox" class="item-checkbox" checked />
+        <div class="clause-box" style="flex: 1">
+          <div style="display: flex; align-items: flex-start">
+            <span class="clause-number">1</span>
+            <div class="clause-content">
+              <div class="clause-title editable" contenteditable="true">
+                Provide Products, Content & Assets
+              </div>
+              <p class="clause-text editable" contenteditable="true">
+                Client will provide product titles, descriptions, prices, SKUs,
+                variants, stock levels, images, logos and brand materials in the
+                agreed format and schedule.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="clause-item">
+        <input type="checkbox" class="item-checkbox" checked />
+        <div class="clause-box" style="flex: 1">
+          <div style="display: flex; align-items: flex-start">
+            <span class="clause-number">2</span>
+            <div class="clause-content">
+              <div class="clause-title editable" contenteditable="true">
+                Open & Maintain Third-Party Accounts
+              </div>
+              <p class="clause-text editable" contenteditable="true">
+                Client will, at its own cost, open and maintain payment gateway
+                / merchant, shipping, hosting, domain and platform accounts, and
+                complete all KYC and business verification required.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="clause-item">
+        <input type="checkbox" class="item-checkbox" checked />
+        <div class="clause-box" style="flex: 1">
+          <div style="display: flex; align-items: flex-start">
+            <span class="clause-number">3</span>
+            <div class="clause-content">
+              <div class="clause-title editable" contenteditable="true">
+                Review Submissions & Give Feedback
+              </div>
+              <p class="clause-text editable" contenteditable="true">
+                Client will review designs and builds and provide clear,
+                consolidated feedback and approvals within 3 business days of
+                each submission.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="clause-item">
+        <input type="checkbox" class="item-checkbox" checked />
+        <div class="clause-box" style="flex: 1">
+          <div style="display: flex; align-items: flex-start">
+            <span class="clause-number">4</span>
+            <div class="clause-content">
+              <div class="clause-title editable" contenteditable="true">
+                Legal Ownership of Products & Content
+              </div>
+              <p class="clause-text editable" contenteditable="true">
+                Client warrants that it owns or is licensed to sell all products
+                and use all content, images and trademarks supplied, and that
+                its products are lawful to sell. Tron Labz is held harmless from
+                related claims.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>Page 7 — Client Responsibilities</span><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page 8:  Client Responsibilites(2) -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">
+          Client Responsibilities (contd.)
+        </h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">Responsibilities</div>
+      </div>
+      <div class="clause-item">
+        <input type="checkbox" class="item-checkbox" checked />
+        <div class="clause-box" style="flex: 1">
+          <div style="display: flex; align-items: flex-start">
+            <span class="clause-number">5</span>
+            <div class="clause-content">
+              <div class="clause-title editable" contenteditable="true">
+                Legal Policies & Compliance
+              </div>
+              <p class="clause-text editable" contenteditable="true">
+                Client is responsible for its business registrations, tax
+                (GST/VAT) registration, and for providing or approving Privacy
+                Policy, Terms, Shipping, Return and Refund policies and any
+                mandatory consumer-law disclosures.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="clause-item">
+        <input type="checkbox" class="item-checkbox" checked />
+        <div class="clause-box" style="flex: 1">
+          <div style="display: flex; align-items: flex-start">
+            <span class="clause-number">6</span>
+            <div class="clause-content">
+              <div class="clause-title editable" contenteditable="true">
+                Test Orders & Final Approval
+              </div>
+              <p class="clause-text editable" contenteditable="true">
+                Client will place test orders, verify prices, taxes, shipping
+                rates and emails, and give written sign-off before launch.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="clause-item">
+        <input type="checkbox" class="item-checkbox" checked />
+        <div class="clause-box" style="flex: 1">
+          <div style="display: flex; align-items: flex-start">
+            <span class="clause-number">7</span>
+            <div class="clause-content">
+              <div class="clause-title editable" contenteditable="true">
+                Provide Necessary Access
+              </div>
+              <p class="clause-text editable" contenteditable="true">
+                Client will provide timely access to hosting, domain registrar,
+                existing website/platform admin and any other systems required.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Delayed Feedback Policy</h3>
+        </div>
+        <div class="important-box">
+          <h4>Project Pause Conditions</h4>
+          <p class="editable block" contenteditable="true" style="margin: 0">
+            If the Client fails to provide feedback, approvals or required
+            materials for more than 14 consecutive days, the project may be
+            considered paused. Projects paused beyond 30 days may incur restart
+            fees, require timeline renegotiation, or be terminated at Tron
+            Labz's discretion, with payment due for work completed.
+          </p>
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>Page 8 — Client Responsibilities (contd.)</span
+        ><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page 9: Revision Policy -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">Revisions</h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">Our Terms</div>
+      </div>
+      <h2>Revision Policy</h2>
+      <p class="editable block" contenteditable="true">
+        This Agreement includes the following revision allowances:
+      </p>
+      <div class="clause-item">
+        <input type="checkbox" class="item-checkbox" checked />
+        <div class="clause-box" style="flex: 1">
+          <div style="display: flex; align-items: flex-start">
+            <span class="clause-number">✓</span>
+            <div class="clause-content">
+              <div class="clause-title editable" contenteditable="true">
+                Design Phase: 2 Rounds of Revisions
+              </div>
+              <p class="clause-text editable" contenteditable="true">
+                Two complete rounds of design revisions on key templates
+                (homepage, listing, product, cart/checkout) during the UI/UX
+                phase.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="clause-item">
+        <input type="checkbox" class="item-checkbox" checked />
+        <div class="clause-box" style="flex: 1">
+          <div style="display: flex; align-items: flex-start">
+            <span class="clause-number">✓</span>
+            <div class="clause-content">
+              <div class="clause-title editable" contenteditable="true">
+                Development Phase: 1 Round of Revisions
+              </div>
+              <p class="clause-text editable" contenteditable="true">
+                One consolidated round of functional revisions during
+                development and testing for bugs and minor adjustments.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="clause-item">
+        <input type="checkbox" class="item-checkbox" checked />
+        <div class="clause-box" style="flex: 1">
+          <div style="display: flex; align-items: flex-start">
+            <span class="clause-number">✓</span>
+            <div class="clause-content">
+              <div class="clause-title editable" contenteditable="true">
+                Catalogue Upload: 1 Round of Corrections
+              </div>
+              <p class="clause-text editable" contenteditable="true">
+                One round of corrections to uploaded product data. Changes
+                caused by revised client data files are billable.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Additional Revisions</h3>
+        </div>
+        <p class="editable block" contenteditable="true"">
+          Additional revisions beyond the agreed scope will be billed at
+          ₹[amount]/hour or as separately agreed. Major scope changes require a
+          new quote and timeline.
+        </p>
+      </div>
+      <div class="footer-note">
+        <span>Page 9 — Revisions</span><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page 10: Payment Terms -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">Payment Terms</h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">Our Terms</div>
+      </div>
+      <h2>Payment Terms</h2>
+      <div class="section-container">
+          <div class="section-header-with-checkbox no-print">
+            <input type="checkbox" class="section-checkbox" checked />
+            <h3 style="margin: 0">Project Cost</h3>
+          </div>
+          <div class="parties-section" style="text-align: center;">
+        <h3 style="color: var(--primary); margin-bottom:8px;" class="editable" contenteditable="true">
+          Total Project Cost: ₹1,50,000 INR
+        </h3>
+        <p style="font-size: 11px; color: var(--muted); margin: 0; text-align: center;">
+          (Amount is customizable based on project scope)
+        </p>
+      </div>
+        <div class="payment-grid">
+          <div class="payment-card">
+            <div class="payment-percentage editable" contenteditable="true">
+              50%
+            </div>
+            <div class="payment-label editable" contenteditable="true">
+              Upfront Deposit
+            </div>
+            <div class="payment-desc editable" contenteditable="true">
+              Before project commencement
+            </div>
+          </div>
+          <div class="payment-card">
+            <div class="payment-percentage editable" contenteditable="true">
+              30%
+            </div>
+            <div class="payment-label editable" contenteditable="true">
+              Design Approval
+            </div>
+            <div class="payment-desc editable" contenteditable="true">
+              On approval of final designs
+            </div>
+          </div>
+          <div class="payment-card">
+            <div class="payment-percentage editable" contenteditable="true">
+              20%
+            </div>
+            <div class="payment-label editable" contenteditable="true">
+              Before Launch
+            </div>
+            <div class="payment-desc editable" contenteditable="true">
+              Final payment before go-live
+            </div>
+          </div>
+        </div>
+        <div class="important-box">
+          <h4>Important Payment Terms</h4>
+          <p class="editable block" contenteditable="true" style="margin: 0">
+            Work begins only after the initial payment has cleared. Third-party
+            costs (gateway setup, platform subscriptions, apps, plugins, themes)
+            are billed at actuals unless included above.
+          </p>
+        </div>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Late Payment Policy</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          Invoices unpaid beyond 7 days of the due date may receive a reminder
+          notice. After that, Tron Labz may pause work until outstanding
+          balances are cleared.
+        </p>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Refund Policy</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          Due to the nature of digital services, deposits are non-refundable.
+          Completed work is billable regardless of project continuation, and
+          partially completed milestones remain payable based on work delivered.
+        </p>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Emergency Rush Fee</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          Projects requiring completion in less than 50% of the standard
+          timeline are subject to a rush fee of 25–50% of the total project
+          cost, agreed before commencement.
+        </p>
+      </div>
+      <div class="footer-note">
+        <span>Page 10 — Payment Terms</span><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page 11: Additional Terms -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">Additional Terms</h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">Additional Terms</div>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Change Request Clause</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          Any change to the agreed scope, features or deliverables requires:
+          written approval from both parties, a revised quote, a revised
+          timeline, and a formal amendment. Verbal change requests are not
+          binding.
+        </p>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Abandoned Project Clause</h3>
+        </div>
+        <p class="editable block" contenteditable="true"">
+          If the Client is unresponsive or fails to provide required
+          materials/feedback for more than 60 days, the project may be
+          considered abandoned. Tron Labz may then terminate and invoice for all
+          work completed; deposit and milestone payments are non-refundable;
+          partial deliverables may be released on payment settlement; and
+          restarting requires a new agreement and restart fee.
+        </p>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Access Delay Clause</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          If access to hosting, domain, platform or gateway accounts is delayed
+          beyond 7 days from the agreed start date, the timeline will be
+          adjusted accordingly. Tron Labz is not responsible for delays caused
+          by the Client's failure to provide access.
+        </p>
+      </div>
+      <div class="footer-note">
+        <span>Page 11 — Additional Terms</span><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page 12: E-commerce Terms (A) -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">E-commerce Terms (A)</h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">E-commerce Terms</div>
+      </div>
+      <h2>E-commerce Specific Terms</h2>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Payment Gateway & Transaction Fees</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          Payment gateways, banks and shipping partners are independent third
+          parties. Their approval, onboarding, settlement timelines, transaction
+          fees, MDR, chargeback rules and policies are governed by their own
+          terms. Tron Labz does not control, guarantee or collect these amounts,
+          and is not a party to transactions between the Client and its
+          customers.
+        </p>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Third-Party Platform & Subscription Costs</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          Platform subscriptions (e.g., Shopify), paid apps, plugins, themes,
+          SMS/email services, hosting and domain renewals are the Client's
+          responsibility and must be held in the Client's own name. Prices may
+          change at the third party's discretion.
+        </p>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Taxes (GST / VAT / Sales Tax)</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          Tron Labz configures tax settings only on the basis of rates and rules
+          supplied by the Client or its tax advisor. The Client is solely
+          responsible for tax registration, correct tax treatment, invoicing and
+          filings.
+        </p>
+      </div>
+      <div class="footer-note">
+        <span>Page 12 — E-commerce Terms (A)</span><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page 13: E-commerce Terms (B) -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">E-commerce Terms (B)</h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">E-commerce Terms</div>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Customer Data & Privacy</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          The Client is the data controller for all customer and order data
+          collected through the Store. The Client is responsible for compliance
+          with applicable data-protection laws (such as India's Digital Personal
+          Data Protection Act, 2023, and GDPR/UK GDPR where applicable),
+          including privacy notices, cookie consent and customer rights
+          requests. Tron Labz will access such data only as needed to deliver
+          the services.
+        </p>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Payment Security</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          The Store will use hosted or gateway-provided payment pages so that
+          card details are processed by the payment gateway and are not stored
+          on the Store's servers. Tron Labz will apply reasonable security
+          practices but does not guarantee the Store is immune from all attacks.
+          The Client must keep admin credentials secure and enable two-factor
+          authentication.
+        </p>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Product Listings & Catalogue Limits</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          Product upload is limited to the quantity stated in the Scope.
+          Additional products, variants, or data re-formatting will be charged
+          per Annexure A. Accuracy of product information, pricing, stock and
+          claims remains the Client's responsibility.
+        </p>
+      </div>
+      <div class="footer-note">
+        <span>Page 13 — E-commerce Terms (B)</span><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page 14: E-commerce Terms (C) -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">E-commerce Terms (C)</h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">E-commerce Terms</div>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Order Testing & Go-Live Acceptance</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          Before launch, the Parties will complete test orders covering
+          checkout, payment, tax, shipping, email notifications and refunds.
+          Written (email/WhatsApp) approval from the Client, or the first live
+          order, will be treated as go-live acceptance. Issues raised afterwards
+          are handled under the Warranty clause.
+        </p>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Shipping, Returns & Consumer Law</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          The Client is solely responsible for fulfilment, delivery, returns,
+          refunds, warranties and customer service, and for displaying all
+          information required by applicable consumer-protection and e-commerce
+          laws (for example, in India, the Consumer Protection (E-Commerce)
+          Rules, 2020), including seller details, return/refund terms and
+          grievance contact.
+        </p>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Fraud, Chargebacks & Disputes</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          Tron Labz is not liable for fraudulent orders, chargebacks, failed
+          payments, courier losses, inventory discrepancies or customer
+          disputes. Fraud-screening tools offered by the gateway or platform may
+          be enabled on request; their effectiveness is not guaranteed.
+        </p>
+      </div>
+      <div class="footer-note">
+        <span>Page 14 — E-commerce Terms (C)</span><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page 15: Intellectual Property Ownership -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">
+          Intellectual Property & Portfolio
+        </h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">Legal Terms</div>
+      </div>
+      <h2>Intellectual Property Ownership</h2>
+      <div class="clause-item">
+        <input type="checkbox" class="item-checkbox" checked />
+        <div class="clause-box" style="flex: 1">
+          <div style="display: flex; align-items: flex-start">
+            <span class="clause-number">©</span>
+            <div class="clause-content">
+              <div class="clause-title editable" contenteditable="true">
+                Ownership During Project
+              </div>
+              <p class="clause-text editable" contenteditable="true">
+                All design work, code, graphics and deliverables remain the
+                exclusive property of Tron Labz until full payment is received.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="clause-item">
+        <input type="checkbox" class="item-checkbox" checked />
+        <div class="clause-box" style="flex: 1">
+          <div style="display: flex; align-items: flex-start">
+            <span class="clause-number">©</span>
+            <div class="clause-content">
+              <div class="clause-title editable" contenteditable="true">
+                Transfer of Ownership
+              </div>
+              <p class="clause-text editable" contenteditable="true">
+                Upon final payment, full ownership of the Store design, custom
+                code and content transfers to the Client, excluding third-party
+                licensed assets and tools.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="clause-item">
+        <input type="checkbox" class="item-checkbox" checked />
+        <div class="clause-box" style="flex: 1">
+          <div style="display: flex; align-items: flex-start">
+            <span class="clause-number">©</span>
+            <div class="clause-content">
+              <div class="clause-title editable" contenteditable="true">
+                Third-Party Assets
+              </div>
+              <p class="clause-text editable" contenteditable="true">
+                Third-party platforms, themes, plugins, frameworks and licensed
+                assets remain subject to their own licenses and are not
+                transferred.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Portfolio Rights</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          Tron Labz may showcase the completed project in its portfolio, case
+          studies, social media and marketing materials, unless the Client
+          requests exclusion in writing before project commencement.
+        </p>
+      </div>
+      <div class="footer-note">
+        <span>Page 15 — Intellectual Property & Portfolio</span
+        ><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page 16: Termination Clause -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">Termination Clause</h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">Legal Terms</div>
+      </div>
+      <h2>Termination Clause</h2>
+      <p class="editable block" contenteditable="true">
+        Either party may terminate this Agreement under the following
+        conditions:
+      </p>
+      <div class="clause-item">
+        <input type="checkbox" class="item-checkbox" checked />
+        <div class="clause-box" style="flex: 1">
+          <div style="display: flex; align-items: flex-start">
+            <span class="clause-number">1</span>
+            <div class="clause-content">
+              <div class="clause-title editable" contenteditable="true">
+                Termination for Breach
+              </div>
+              <p class="clause-text editable" contenteditable="true">
+                If a party materially breaches this Agreement and fails to
+                remedy within 14 days of written notice, the other party may
+                terminate immediately.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="clause-item">
+        <input type="checkbox" class="item-checkbox" checked />
+        <div class="clause-box" style="flex: 1">
+          <div style="display: flex; align-items: flex-start">
+            <span class="clause-number">2</span>
+            <div class="clause-content">
+              <div class="clause-title editable" contenteditable="true">
+                Termination for Non-Payment
+              </div>
+              <p class="clause-text editable" contenteditable="true">
+                Tron Labz may terminate if payments remain unpaid beyond 14 days
+                of the due date despite written reminders.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="clause-item">
+        <input type="checkbox" class="item-checkbox" checked />
+        <div class="clause-box" style="flex: 1">
+          <div style="display: flex; align-items: flex-start">
+            <span class="clause-number">3</span>
+            <div class="clause-content">
+              <div class="clause-title editable" contenteditable="true">
+                Termination for Communication Failure
+              </div>
+              <p class="clause-text editable" contenteditable="true">
+                Either party may terminate if there is no response for 30+ days
+                despite multiple attempts to reconnect.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="clause-item">
+        <input type="checkbox" class="item-checkbox" checked />
+        <div class="clause-box" style="flex: 1">
+          <div style="display: flex; align-items: flex-start">
+            <span class="clause-number">4</span>
+            <div class="clause-content">
+              <div class="clause-title editable" contenteditable="true">
+                Client-Initiated Termination
+              </div>
+              <p class="clause-text editable" contenteditable="true">
+                The Client may terminate at any time with written notice but
+                remains liable for all work completed up to the termination
+                date.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Payment Upon Termination</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          On termination, all invoices for completed work become immediately due
+          and deposits are non-refundable. Tron Labz will deliver completed work
+          upon receipt of payment.
+        </p>
+      </div>
+      <div class="footer-note">
+        <span>Page 16 — Termination Clause</span><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page 17: COnfidentiality -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">
+          Confidentiality, Governing Law & Force Majeure
+        </h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">Legal Terms</div>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h2 style="margin: 0">Confidentiality</h2>
+        </div>
+        <p class="editable block" contenteditable="true">
+          Both parties shall keep confidential all non-public business,
+          technical, financial, customer and proprietary information shared
+          during the project, and shall not disclose it to third parties without
+          written consent, except as required by law. This obligation survives
+          for 3 years after project completion.
+        </p>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h2 style="margin: 0">Governing Law</h2>
+        </div>
+        <p class="editable block" contenteditable="true">
+          This Agreement is governed by the laws of India. Disputes are subject
+          to the exclusive jurisdiction of the courts in Delhi, India.
+        </p>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h2 style="margin: 0">Force Majeure</h2>
+        </div>
+        <p class="editable block" contenteditable="true">
+          Neither party is liable for delay or failure caused by events beyond
+          reasonable control, including natural disasters, pandemics, government
+          action, war, internet or payment-network outages.
+        </p>
+      </div>
+      <div class="footer-note">
+        <span>Page 17 — Confidentiality, Governing Law & Force Majeure</span
+        ><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page 18: Disclaimer -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">Disclaimers & Liability</h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">Legal Protection</div>
+      </div>
+      <h2>Disclaimers & Limitation of Liability</h2>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">No Sales or Ranking Guarantees</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          Tron Labz does not guarantee specific sales, revenue, traffic,
+          conversion rates, search rankings or return on investment. Results
+          depend on factors such as pricing, products, marketing spend,
+          competition, search-engine changes and customer behaviour.
+        </p>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Third-Party Services</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          Tron Labz is not responsible for issues arising from hosting outages,
+          payment gateway or courier downtime, plugin or API failures, platform
+          policy or pricing changes, or cyberattacks beyond reasonable security
+          measures.
+        </p>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Limitation of Liability</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          Tron Labz is not liable for indirect, incidental, consequential or
+          special damages, including lost profits or sales, business
+          interruption, data loss, or reputational damage. Tron Labz's total
+          liability under this Agreement shall not exceed the project fees
+          actually paid by the Client.
+        </p>
+      </div>
+      <div class="footer-note">
+        <span>Page 18 — Disclaimers & Liability</span><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page 19: Warranty -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">
+          Warranty, Content & Compatibility
+        </h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">Legal Protection</div>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Warranty / Bug-Fix Period</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          A 30-day post-launch warranty covers bugs in delivered functionality:
+          broken links or navigation, display issues on supported browsers,
+          form/checkout/cart failures caused by Tron Labz's work, and mobile
+          responsiveness issues.
+        </p>
+        <p class="editable block" contenteditable="true">
+          It does <strong>not</strong> cover new features, product or content
+          changes, third-party plugin/gateway/platform updates, issues from
+          client modifications, or hosting/server problems.
+        </p>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Content Responsibility</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          The Client is solely responsible for the accuracy, legality and
+          appropriateness of all product listings, prices, claims, images and
+          policies, and for regulatory compliance in its industry (e.g.,
+          licences, labelling, restricted products).
+        </p>
+      </div>
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Browser Compatibility & Maintenance</h3>
+        </div>
+        <p class="editable block" contenteditable="true">
+          The Store is optimized for the latest two versions of Chrome, Safari,
+          Edge and Firefox. Ongoing maintenance, updates and support beyond the
+          warranty period require a separate maintenance plan (see Annexure A).
+        </p>
+      </div>
+      <div class="footer-note">
+        <span>Page 19 — Warranty, Content & Compatibility</span
+        ><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page 20: Signature -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">Signatures & Acceptance</h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">Binding Agreement</div>
+      </div>
+      <h2>Agreement Acceptance & Signatures</h2>
+      <p class="editable block" contenteditable="true">
+        By signing below, both parties acknowledge that they have read,
+        understood and agree to be bound by all terms of this E-commerce Website
+        Development Agreement.
+      </p>
+      <div class="signature-section">
+        <div class="signature-block">
+          <div class="signature-label">SERVICE PROVIDER</div>
+          <div class="signature-field editable" contenteditable="true">
+            Tron Labz
+          </div>
+          <div class="field-label">Company Name</div>
+          <br />
+          <div class="signature-field editable" contenteditable="true">
+            [Name]
+          </div>
+          <div style="margin-bottom: 18px;">
+          <div class="sign-field-label">Authorised Signature</div>
+          <div class="sign-field" style="min-height: 40px;"></div>
+          </div>
+          <br />
+          <div class="signature-field editable" contenteditable="true">
+            [DD/MM/YYYY]
+          </div>
+          <div class="field-label">Date</div>
+          <br />
+          <div class="signature-field editable" contenteditable="true">
+            [Title]
+          </div>
+          <div class="field-label">Designation / Title</div>
+          <br />
+        </div>
+        <div class="signature-block">
+          <div class="signature-label">CLIENT</div>
+          <div class="signature-field editable" contenteditable="true">
+            [Client Company Name]
+          </div>
+          <div class="field-label">Company Name</div>
+          <br />
+          <div class="signature-field editable" contenteditable="true">
+            [Name]
+          </div>
+          <div style="margin-bottom: 18px;">
+          <div class="sign-field-label">Authorised Signature</div>
+          <div class="sign-field" style="min-height: 40px;"></div>
+        </div>
+          <br />
+          <div class="signature-field editable" contenteditable="true">
+            [DD/MM/YYYY]
+          </div>
+          <div class="field-label">Date</div>
+          <br />
+          <div class="signature-field editable" contenteditable="true">
+            [Title]
+          </div>
+          <div class="field-label">Designation / Title</div>
+          <br />
+        </div>
+      </div>
+       <div style="margin-top:50px; padding: 10px; background: var(--light); border-radius: 8px; text-align: center;">
+        <p style="font-size: 11px; color: var(--muted); margin: 0; text-align: center !important; ">
+          <strong>Document Reference:</strong> TRONLABZ-CONTRACT-<span class="editable" contenteditable="true">[REF-NUMBER]</span><br>
+          <strong>Agreement Date:</strong> <span class="editable" contenteditable="true">[DATE]</span><br>
+          This agreement constitutes the entire understanding between the parties and supersedes all prior negotiations.
+        </p>
+      </div>
+      <div class="footer-note">
+        <span>Page 20 — Signatures & Acceptance</span><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page 21: Optional Add-ons (1)  -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">
+          Annexure A: Optional Add-ons
+        </h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">Annexure A</div>
+      </div>
+      <h2>Annexure A — Optional Add-on Services & Pricing</h2>
+      <p class="editable block" contenteditable="true">
+        These services are optional, are not part of the base scope, and start
+        only on written confirmation. Prices are subject to revision.
+      </p>
+      <!-- E-commerce store add-ons -->
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Store Add-ons</h3>
+        </div>
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Scope</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Additional Products Upload</td>
+              <td>Per 50 products</td>
+              <td class="editable block" contenteditable="true">₹1,500</td>
+            </tr>
+            <tr>
+              <td>Extra Payment Gateway</td>
+              <td>Setup and testing of one more gateway</td>
+              <td class="editable block" contenteditable="true">₹4,000</td>
+            </tr>
+            <tr>
+              <td>Extra Shipping Partner</td>
+              <td>Rates and tracking integration</td>
+              <td class="editable block" contenteditable="true">₹4,000</td>
+            </tr>
+            <tr>
+              <td>Multi-currency / Multi-language</td>
+              <td>Per additional currency or language</td>
+              <td class="editable block" contenteditable="true">₹5,000</td>
+            </tr>
+            <tr>
+              <td>Abandoned-cart & Order Emails</td>
+              <td>Automated email flows</td>
+              <td class="editable block" contenteditable="true">₹5,000</td>
+            </tr>
+            <tr>
+              <td>WhatsApp Order Notifications</td>
+              <td>Order and shipping updates</td>
+              <td class="editable block" contenteditable="true">₹6,000</td>
+            </tr>
+            <tr>
+              <td>Product Reviews & Ratings</td>
+              <td>Setup and styling</td>
+              <td class="editable block" contenteditable="true">₹3,000</td>
+            </tr>
+            <tr>
+              <td>Custom Landing / Campaign Page</td>
+              <td>Design and development</td>
+              <td class="editable block" contenteditable="true">₹10,000+</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      
+      <div class="footer-note">
+        <span>Page 21 — Annexure A: Optional Add-ons</span
+        ><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page 22: Optional Add-ons (2) -->
+    <section class="page section-container">
+      <div class="section-header-with-checkbox no-print">
+        <input type="checkbox" class="section-checkbox" checked />
+        <h4 style="margin: 0; color: var(--muted)">
+          Annexure A: Optional Add-ons
+        </h4>
+      </div>
+      <div class="header">
+        <div class="logo-container">
+          <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">Annexure A</div>
+      </div>
+      <!-- Monthly Store Maintenance -->
+      <div class="section-container">
+        <div class="section-header-with-checkbox no-print">
+          <input type="checkbox" class="section-checkbox" checked />
+          <h3 style="margin: 0">Monthly Store Maintenance</h3>
+        </div>
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th>Plan</th>
+              <th>Includes</th>
+              <th>Price / month</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Basic</td>
+              <td>Security scans, weekly backups, uptime report</td>
+              <td class="editable block" contenteditable="true">₹1,500</td>
+            </tr>
+            <tr>
+              <td>Standard</td>
+              <td>
+                Basic + speed checks, 3 product/content updates, plugin updates
+              </td>
+              <td class="editable block" contenteditable="true">₹3,000</td>
+            </tr>
+            <tr>
+              <td>Pro</td>
+              <td>
+                Standard + daily backups, priority support, monthly analytics
+                review
+              </td>
+              <td class="editable block" contenteditable="true">₹5,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note-box">
+        <h4>Note</h4>
+        <p class="editable block" contenteditable="true" style="margin: 0">
+          Maintenance plans start after the 30-day warranty period, with a
+          minimum 3-month commitment and 30 days' written notice to cancel.
+          Third-party app and platform fees are extra.
+        </p>
+      </div>
+
+      
+      <div class="footer-note">
+        <span>Page 22 — Annexure A: Optional Add-ons</span
+        ><span>Tron Labz</span>
+      </div>
+    </section>
+
+    <!-- Page-23: Annexure Signature & Acceptance  -->
+    <section class="page section-container">
+
+      <div class="header">
+        <div class="logo-container">
+          <img 
+          src="/Assets/company_logo.png"
+          alt="Tron Labz Logo" />
+          <div class="tagline">Building Your Digital Home</div>
+        </div>
+        <div class="doc-tag">Annexure A</div>
+      </div>
+
+      <!-- ── ANNEXURE SIGNATURES ── -->
+      <div class="div-container" ">
+      
+        <h2>Annexure Acceptance</h2>
+        <p style="margin-bottom: 16px;">
+          By signing below, both parties confirm they have reviewed and understood the pricing schedule
+          outlined in this Annexure. Services will only be initiated upon written instruction and
+          confirmation of pricing.
+        </p>
+
+        <div class="sign-strip">
+          <div class="sign-block">
+            <div class="sign-label">Service Provider — Tron Labz</div>
+            <div style="margin-bottom: 18px;">
+              <div class="sign-field-label">Authorised Signature</div>
+              <div class="sign-field" style="min-height: 40px;"></div>
+            </div>
+            <div style="margin-bottom: 12px;">
+              <div class="sign-field-label">Name</div>
+              <div class="sign-field editable" contenteditable="true">[Name]</div>
+            </div>
+            <div>
+              <div class="sign-field-label">Date</div>
+              <div class="sign-field editable" contenteditable="true">[DD / MM / YYYY]</div>
+            </div>
+          </div>
+
+          <div class="sign-block">
+            <div class="sign-label">Client</div>
+            <div style="margin-bottom: 18px;">
+              <div class="sign-field-label">Authorised Signature</div>
+              <div class="sign-field" style="min-height: 40px;"></div>
+            </div>
+            <div style="margin-bottom: 12px;">
+              <div class="sign-field-label">Name</div>
+              <div class="sign-field editable" contenteditable="true">[Name]</div>
+            </div>
+            <div>
+              <div class="sign-field-label">Date</div>
+              <div class="sign-field editable" contenteditable="true">[DD / MM / YYYY]</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+
+      <div class="footer-note">
+            <span>Page 23 — Annexure A: Signature & Acceptance</span
+            ><span>Tron Labz</span>
+          </div>
+    </section>
+
+    <script>
+      function toggleEditMode() {
+        const body = document.body;
+        const button = document.querySelector(".btn-edit");
+
+        if (body.classList.contains("edit-mode")) {
+          // Disable edit mode
+          body.classList.remove("edit-mode");
+          document.querySelectorAll(".editable").forEach((el) => {
+            el.contentEditable = "false";
+          });
+          button.textContent = "✏️ Enable Edit Mode";
+          button.classList.remove("active");
+        } else {
+          // Enable edit mode
+          body.classList.add("edit-mode");
+          document.querySelectorAll(".editable").forEach((el) => {
+            el.contentEditable = "true";
+          });
+          button.textContent = "✅ Disable Edit Mode";
+          button.classList.add("active");
+        }
+      }
+
+      function selectAll() {
+        document
+          .querySelectorAll('input[type="checkbox"]')
+          .forEach((checkbox) => {
+            checkbox.checked = true;
+          });
+      }
+
+      function deselectAll() {
+        document
+          .querySelectorAll('input[type="checkbox"]')
+          .forEach((checkbox) => {
+            checkbox.checked = false;
+          });
+      }
+
+      // Auto-save functionality
+      document.addEventListener("input", function (e) {
+        if (e.target.classList.contains("editable")) {
+          const key =
+            "ecom_contract_" +
+            Array.from(document.querySelectorAll(".editable")).indexOf(
+              e.target,
+            );
+          localStorage.setItem(key, e.target.textContent);
+        }
+      });
+
+      // Load saved content
+      window.addEventListener("load", function () {
+        document.querySelectorAll(".editable").forEach((el, index) => {
+          const saved = localStorage.getItem("ecom_contract_" + index);
+          if (saved) {
+            el.textContent = saved;
+          }
+        });
+
+        // Load checkbox states
+        document
+          .querySelectorAll('input[type="checkbox"]')
+          .forEach((checkbox, index) => {
+            const saved = localStorage.getItem(
+              "ecom_contract_checkbox_" + index,
+            );
+            if (saved !== null) {
+              checkbox.checked = saved === "true";
+            }
+          });
+      });
+
+      // Save checkbox states
+      document.addEventListener("change", function (e) {
+        if (e.target.type === "checkbox") {
+          const key =
+            "ecom_contract_checkbox_" +
+            Array.from(
+              document.querySelectorAll('input[type="checkbox"]'),
+            ).indexOf(e.target);
+          localStorage.setItem(key, e.target.checked);
+        }
+      });
+    </script>
+  </body>
+</html>
