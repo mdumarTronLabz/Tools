@@ -26,14 +26,17 @@ async function convertWebmToMp4Format(videoInputPath, videoOutputPath) {
       await new Promise((resolve, reject) => {
         ffmpeg(inputFilePath)
           .outputOptions([
-            "-c:v libx264", // H.264 
-            "-crf 0", // 0 = lossless, 18 = visually lossless 
-            "-preset slow", 
-            "-pix_fmt yuv420p", 
+            "-c:v libx264", // H.264
+            "-crf 18", // 0 = lossless, 18 = visually lossless
+            "-preset slow",
+            "-profile:v high",
+            "-pix_fmt yuv420p",
+            "-vf scale=trunc(iw/2)*2:trunc(ih/2)*2,fps=30",
             // Audio
             "-c:a aac",
-            "-b:a 192k", 
-            "-movflags +faststart", 
+            "-b:a 192k",
+            "-ar 48000",
+            "-movflags +faststart",
           ])
           .on("start", (commandLine) => {
             console.log("Spawned FFmpeg with command: " + commandLine);

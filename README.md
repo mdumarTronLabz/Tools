@@ -37,6 +37,8 @@ This directory contains various tools designed to accelerate and streamline the 
 
 - `convert_video_to_webm_video_format.js`: A tool for converting video files into WebM format, which is optimized for web use and can provide better compression than traditional formats for videos.
 
+- ` video_bg_transparent.js`: A utility for removing the background from video files, allowing for transparent backgrounds in WebM and MOV formats.
+
 ##
 ### Email Marketing
 ##

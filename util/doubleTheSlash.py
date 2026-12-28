@@ -1,4 +1,4 @@
-path = r"C:\Users\Assassin\Desktop\TRON LABZ\Tron Labz Projects\Client Projects\Bloom Beauty\Bloom Beauty Website\public\images"
+path = r"C:\Users\Assassin\Desktop\Project Video"
 
 # Replace single backslash with double backslash
 escaped_path = path.replace("\\", "\\\\")

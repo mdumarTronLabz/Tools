@@ -23,6 +23,7 @@ import { videoToGifConverter } from "./Video Tools/video_to_gif_converter.js"; /
 import { videoToThumbnail } from "./Video Tools/video_to_thumbnail_generator.js"; //video to thumbnail generator [any video format]
 import { covertToWebmFormat } from "./Video Tools/convert_video_to_webm_video_format.js"; //video format converter (any video format to webm format)
 import { convertWebmToMp4Format } from "./Video Tools/convert_webm_to_mp4_video_format.js"; //video format converter (webm format to mp4 format)
+import { videoBgTransparent } from "./Video Tools/video_bg_transparent.js"; //video background remover [any video format to webm & mov format]
 
 
 // Input and Output Paths
@@ -107,7 +108,7 @@ ________________________________________________________________________________
 const inputVideoFormatType = ".mp4"; //Change as per requirement
 
 
-compressVideo(fileInputPath, fileOuptutPath, inputVideoFormatType);
+// compressVideo(fileInputPath, fileOuptutPath, inputVideoFormatType);
 
 /* 
   Function for video frame cropping
@@ -167,3 +168,12 @@ const thumbnailConfig = {
 */
 
 // convertWebmToMp4Format(fileInputPath, fileOuptutPath);
+
+
+/* 
+
+  Function for video background removal (any video format) to Webm & Mov format
+
+*/
+
+// videoBgTransparent(fileInputPath, fileOuptutPath, inputVideoFormatType);

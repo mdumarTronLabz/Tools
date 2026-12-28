@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Letter of Increment</title>
+    <style>
+      :root {
+        --brand: #0f766e;
+        --line: #222;
+        --soft: #d9d9d9;
+        --text: #111;
+        --muted: #555;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #e9ecec;
+        font-family: Calibri, "Segoe UI", Arial, Helvetica, sans-serif;
+        color: var(--text);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .toolbar {
+        max-width: 820px;
+        margin: 16px auto 0;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding: 0 8px;
+        align-items: center;
+      }
+      .toolbar button {
+        padding: 8px 14px;
+        border: 1px solid var(--brand);
+        background: #fff;
+        color: var(--brand);
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      .toolbar button.primary {
+        background: var(--brand);
+        color: #fff;
+      }
+      .toolbar .hint {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .doc {
+        max-width: 820px;
+        margin: 12px auto 32px;
+        background: #fff;
+        border: 1px solid #c9cfcf;
+        padding: 34px 48px 20px;
+      }
+
+      .lh {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        border-bottom: 2px solid var(--brand);
+        padding-bottom: 10px;
+        margin-bottom: 16px;
+      }
+      .logo-container img {
+        width: 6rem;
+        height: 3.6rem;
+        object-fit: contain;
+      }
+      .logo {
+        width: 62px;
+        height: 62px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--brand);
+        color: #fff;
+        font-weight: bold;
+        font-size: 24px;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #fff;
+        display: none;
+      }
+      .lh .name {
+        font-size: 25px;
+        font-weight: bold;
+        color: var(--brand);
+        line-height: 1.1;
+      }
+      .lh .tag {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .lh .contact {
+        margin-left: auto;
+        text-align: right;
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+
+      p {
+        margin: 0 0 9px;
+        text-align: justify;
+      }
+      .conf {
+        text-align: center;
+        font-weight: bold;
+        text-decoration: underline;
+        margin-bottom: 10px;
+      }
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+      .to p {
+        margin: 0;
+        text-align: left;
+      }
+      .title {
+        text-align: center;
+        font-weight: bold;
+        text-decoration: underline;
+        margin: 12px 0 8px;
+        font-size: 15px;
+        letter-spacing: 0.5px;
+      }
+      .subject {
+        font-weight: bold;
+        margin: 8px 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .terms td,
+      .grid td,
+      .grid th {
+        border: 1px solid var(--line);
+        padding: 4px 9px;
+        vertical-align: top;
+      }
+      .terms td.k {
+        width: 32%;
+        font-weight: bold;
+        background: #f3f3f3;
+      }
+      .terms td.x,
+      .grid td.x {
+        width: 26px;
+        border: none;
+        padding: 4px 2px;
+        text-align: center;
+        background: transparent;
+      }
+      .grid th {
+        background: var(--soft);
+        text-align: left;
+      }
+
+      h3 {
+        font-size: 14px;
+        margin: 14px 0 6px;
+        text-transform: uppercase;
+      }
+      ol.clauses {
+        list-style: lower-alpha;
+        padding-left: 26px;
+        margin: 0 0 8px;
+      }
+      ol.clauses li {
+        margin-bottom: 6px;
+        text-align: justify;
+      }
+      li .del {
+        margin-left: 6px;
+      }
+
+      .sign-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+        margin-top: 14px;
+      }
+      .sign-row .box {
+        flex: 1;
+      }
+      .sigslot {
+        height: 48px;
+        display: flex;
+        align-items: flex-end;
+      }
+      .sigslot img {
+        max-height: 48px;
+        max-width: 200px;
+        display: none;
+      }
+      .line {
+        border-top: 1px solid var(--line);
+        padding-top: 3px;
+      }
+      .closing,
+      .accept {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .accept {
+        margin-top: 16px;
+        border: 1px solid var(--line);
+        padding: 10px 14px;
+      }
+      .accept .sign-row {
+        margin-top: 28px;
+      }
+
+      .annex {
+        page-break-before: always;
+        margin-top: 36px;
+      }
+      .annex h2 {
+        font-size: 15px;
+        text-align: center;
+        margin: 0 0 10px;
+        text-decoration: underline;
+        text-transform: uppercase;
+      }
+      .who {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 2px 8px;
+        margin-bottom: 12px;
+      }
+      .who div:nth-child(odd) {
+        font-weight: bold;
+      }
+      .comp .r {
+        text-align: right;
+      }
+      .comp tr.band td {
+        background: #efefef;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 12px;
+      }
+      .comp tr.total td {
+        font-weight: bold;
+        background: #f3f3f3;
+      }
+      .comp tr.grand td {
+        font-weight: bold;
+        background: var(--soft);
+      }
+      .comp tr.band td.x,
+      .comp tr.total td.x,
+      .comp tr.grand td.x {
+        background: transparent;
+      }
+      .notes {
+        font-size: 12px;
+        margin-top: 10px;
+        padding-left: 20px;
+      }
+
+      .bound {
+        font-weight: bold;
+      }
+      .del {
+        display: none;
+        color: #b42318;
+        cursor: pointer;
+        font-weight: bold;
+        border: none;
+        background: none;
+        font-size: 15px;
+        padding: 0 4px;
+      }
+      .add {
+        display: none;
+        margin: 6px 6px 0 0;
+        font-size: 12px;
+        padding: 4px 10px;
+        border: 1px dashed var(--brand);
+        background: #fff;
+        color: var(--brand);
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      .wrap,
+      .wrap > tbody > tr > td,
+      .wrap > tfoot > tr > td {
+        border: none;
+        padding: 0;
+      }
+      .wrap > tbody > tr > td,
+      .wrap > tfoot > tr > td {
+        display: table-cell;
+      }
+      .pfoot {
+        margin-top: 20px;
+        border-top: 1px solid #999;
+        padding-top: 5px;
+        font-size: 10.5px;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .pfoot .mid {
+        text-align: center;
+        flex: 1;
+      }
+
+      body.editing [contenteditable="true"] {
+        background: #fffbe6;
+        outline: 1px dashed #d4b106;
+        outline-offset: 1px;
+      }
+      body.editing .del,
+      body.editing .add {
+        display: inline-block;
+      }
+
+      @page {
+        size: A4;
+        margin: 14mm 15mm 16mm 15mm;
+        @bottom-right {
+          content: "Page " counter(page) " of " counter(pages);
+          font-size: 9px;
+          color: #555;
+        }
+      }
+      @media print {
+        body {
+          background: #fff;
+          font-size: 12px;
+        }
+        .toolbar {
+          display: none;
+        }
+        .doc {
+          border: none;
+          margin: 0;
+          padding: 0;
+          max-width: none;
+        }
+        .letter,
+        .annex {
+          min-height: 243mm;
+        }
+        .annex {
+          margin-top: 0;
+        }
+        .logo,
+        .grid th,
+        .terms td.k,
+        .comp tr.band td,
+        .comp tr.total td,
+        .comp tr.grand td {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .grid tr,
+        .terms tr {
+          break-inside: avoid;
+        }
+      }
+      @media (max-width: 640px) {
+        .doc {
+          padding: 20px 16px;
+        }
+        .lh {
+          flex-wrap: wrap;
+        }
+        .lh .contact {
+          margin-left: 0;
+          text-align: left;
+        }
+        .meta,
+        .sign-row {
+          flex-direction: column;
+        }
+        .who {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <button class="primary" id="editBtn">Edit mode: OFF</button>
+      <button id="printBtn">Print / Save as PDF</button>
+      <button id="logoBtn">Upload logo</button>
+      <button id="sigBtn">Upload signature</button>
+      <input type="file" id="fileIn" accept="image/*" hidden />
+      <span class="hint"
+        >Edit mode: click any text to change it. Change the name, designation,
+        effective date and previous CTC once; the increment amount and % are
+        calculated for you.</span
+      >
+    </div>
+
+    <div class="doc">
+      <table class="wrap">
+        <tbody>
+          <tr>
+            <td>
+              <div class="letter">
+                <div class="lh">
+                  <div class="logo-container">
+                    <img src="/Assets/company_logo.png" alt="Tron Labz Logo" />
+                  </div>
+
+                  <div class="contact">
+                    <span data-e>Shahdara, Delhi, India</span><br /><span data-e
+                      >hr@tronlabz.com</span
+                    ><br /><span data-e>+91 95400 43695</span>
+                  </div>
+                </div>
+
+                <div class="conf" data-e>PRIVATE AND CONFIDENTIAL</div>
+
+                <div class="meta">
+                  
+                  <div>Date: <span data-e>16 March 2026</span></div>
+                </div>
+
+                <div class="to">
+                  <p><b data-e data-src="cname">Employee Full Name</b></p>
+                  <p>Employee ID: <span data-e data-src="cid">TL-1009245</span></p>
+                  <p>
+                    Designation:
+                    <span contenteditable="false" data-mirror="cdesig"></span>
+                  </p>
+                </div>
+
+                <div class="title" data-e>LETTER OF INCREMENT</div>
+
+                <p class="subject" style="text-align: left">
+                  Subject:
+                  <span data-e>Revision of compensation with effect from</span>
+                  <span contenteditable="false" data-mirror="ceff"></span>
+                </p>
+
+                <p>Dear <b contenteditable="false" data-mirror="cname"></b>,</p>
+
+                <p data-e>
+                  We are pleased to inform you that, in recognition of your
+                  performance and contribution to the Company, your compensation
+                  has been revised with effect from
+                  <b contenteditable="false" data-mirror="ceff"></b>. Your
+                  revised Total Cost to Company (CTC) will be
+                  <b contenteditable="false"
+                    >INR <span contenteditable="false" data-bind="ctcA"></span
+                  ></b>
+                  (Indian Rupees
+                  <span contenteditable="false" data-bind="ctcWords"></span>)
+                  per annum, i.e.
+                  <span contenteditable="false" data-bind="lpa"></span>, as
+                  against your previous CTC of
+                  <b contenteditable="false"
+                    >INR <span contenteditable="false" data-bind="prevA"></span
+                  ></b>
+                  per annum, an increase of
+                  <b contenteditable="false"
+                    >INR <span contenteditable="false" data-bind="incAmt"></span
+                  ></b>
+                  (<span contenteditable="false" data-bind="incPct"></span>%).
+                </p>
+
+                <p data-e>
+                  Your fixed monthly net salary will be
+                  <b contenteditable="false"
+                    >INR <span contenteditable="false" data-bind="netM"></span
+                  ></b>
+                  (Indian Rupees
+                  <span contenteditable="false" data-bind="netMWords"></span>).
+                  The detailed break-up of your revised compensation is given in
+                  <b>Annexure A</b>. The key details of this revision are as
+                  follows:
+                </p>
+
+                <table class="terms">
+                  <tbody id="terms"></tbody>
+                </table>
+                <button class="add" id="addTerm">+ Add term</button>
+
+                <h3 data-e>Terms and Conditions</h3>
+                <ol class="clauses" id="clauses"></ol>
+                <button class="add" data-addlist="clauses">+ Add clause</button>
+
+                <div class="closing">
+                  <p data-e style="margin-top: 10px">
+                    Please sign the duplicate copy of this letter as an
+                    acknowledgement of the revised compensation and return it to
+                    the HR desk. We appreciate your contribution and look
+                    forward to your continued commitment to the Company.
+                  </p>
+                  <p data-e style="margin: 8px 0 0">Yours sincerely,</p>
+                  <p data-e style="margin: 0"><b>For Tron Labz</b></p>
+                  <div class="sigslot"><img id="sigImg" alt="Signature" /></div>
+                  <div style="max-width: 260px">
+                    <b data-e>Abdul Rahman</b><br /><span data-e>Founder</span>
+                  </div>
+                </div>
+
+                <div class="accept">
+                  <p data-e style="margin: 0">
+                    I, <b contenteditable="false" data-mirror="cname"></b>,
+                    acknowledge receipt of this Letter of Increment including
+                    Annexure A, and accept the revised compensation on the terms
+                    stated above.
+                  </p>
+                  <div class="sign-row">
+                    <div class="box">
+                      <div class="line">
+                        <span data-e>Employee's Name &amp; Signature</span>
+                      </div>
+                    </div>
+                    <div class="box">
+                      <div class="line"><span data-e>Date</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ANNEXURE A -->
+              <div class="annex">
+                <h2 data-e>Annexure A – Revised Compensation Structure</h2>
+                <div class="who">
+                  <div data-e>Name</div>
+                  <div contenteditable="false" data-mirror="cname"></div>
+                  <div data-e>Employee ID</div>
+                  <div contenteditable="false" data-mirror="cid"></div>
+                  <div data-e>Designation</div>
+                  <div contenteditable="false" data-mirror="cdesig"></div>
+                  <div data-e>Effective From</div>
+                  <div contenteditable="false" data-mirror="ceff"></div>
+                </div>
+
+                <table class="grid comp">
+                  <thead>
+                    <tr>
+                      <th data-e>Compensation Component</th>
+                      <th class="r"><span data-e>Per Month (₹)</span></th>
+                      <th class="r"><span data-e>Per Annum (₹)</span></th>
+                      <th
+                        style="width: 26px; border: none; background: none"
+                      ></th>
+                    </tr>
+                  </thead>
+                  <tbody id="earn"></tbody>
+                  <tbody>
+                    <tr class="total">
+                      <td data-e>Gross Salary</td>
+                      <td class="r" id="gross-m"></td>
+                      <td class="r" id="gross-a"></td>
+                      <td class="x"></td>
+                    </tr>
+                    <tr class="band">
+                      <td colspan="3" data-e>Employer Benefits</td>
+                      <td class="x"></td>
+                    </tr>
+                  </tbody>
+                  <tbody id="ben"></tbody>
+                  <tbody>
+                    <tr class="grand">
+                      <td data-e>Total CTC</td>
+                      <td class="r" id="ctc-m"></td>
+                      <td class="r" id="ctc-a"></td>
+                      <td class="x"></td>
+                    </tr>
+                    <tr class="band">
+                      <td colspan="3" data-e>Employee Deductions</td>
+                      <td class="x"></td>
+                    </tr>
+                  </tbody>
+                  <tbody id="ded"></tbody>
+                  <tbody>
+                    <tr class="total">
+                      <td data-e>Net Salary (payable monthly)</td>
+                      <td class="r" id="net-m"></td>
+                      <td class="r" id="net-a"></td>
+                      <td class="x"></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <button class="add" data-add="earn">+ Add earning</button>
+                <button class="add" data-add="ben">
+                  + Add employer benefit
+                </button>
+                <button class="add" data-add="ded">+ Add deduction</button>
+
+                <ol class="notes" id="notes"></ol>
+                <button class="add" data-addlist="notes">+ Add note</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>
+              <div class="pfoot">
+                <span class="mid" data-e
+                  ><b>Tron Labz</b> | Office: A18 Shastri Park, Shahdara, Delhi
+                  – 110053 | Tel: +91 95400 43695 | Regd No.:
+                  UDYAM-DL-05-0070740</span
+                >
+              </div>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <script>
+      // ---------- Example data (all editable on the page) ----------
+      // [label, value, mirror-source key, kind]  kind: "prev" = previous CTC input, "html" = calculated row
+      const terms = [
+        ["Designation", "Customer Support Staff", "cdesig"],
+        ["Department", "IT Support"],
+        ["Date of Joining", "10 September 2024"],
+        ["Effective Date of Revision", "01 April 2026", "ceff"],
+        ["Previous Annual CTC", "4,80,000", null, "prev"],
+        [
+          "Revised Annual CTC",
+          'INR <span data-bind="ctcA" contenteditable="false"></span> per annum',
+          null,
+          "html",
+        ],
+        [
+          "Increment",
+          'INR <span data-bind="incAmt" contenteditable="false"></span> (<span data-bind="incPct" contenteditable="false"></span>%)',
+          null,
+          "html",
+        ],
+      ];
+
+      const clauses = [
+        `The revised compensation shall be effective from the date stated above and will be paid through the monthly salary for that period.`,
+        `All other terms and conditions of your employment, as set out in your Letter of Offer and the Company's policies, remain unchanged and continue to apply.`,
+        `<b>Performance Linked Bonus:</b> The Performance Linked Bonus shown in Annexure A forms part of your CTC but is variable. It is payable at the discretion of the Company, based on your performance and the performance of the Company, and is not a guaranteed entitlement.`,
+        `This revision is subject to your continued employment and satisfactory conduct and performance. This increment does not confer any right to future increments, which will be considered at the discretion of the Company.`,
+        `Income tax (TDS) and other deductions required by law will be made from your salary as applicable. Your tax compliance and filing of returns remain your own responsibility.`,
+        `The details of your compensation are strictly confidential and shall not be disclosed to any person within or outside the Company.`,
+      ];
+
+      const earnings = [
+        ["Basic Salary", 16000, 192000],
+        ["House Rent Allowance (HRA)", 8000, 96000],
+        ["Conveyance Allowance"	,1600	,19200],
+        ["Special Allowance", 6400, 76800],
+      ];
+      const benefits = [
+        ["Group Medical Insurance", 1000, 12000],
+        ["Gratuity", 1076.92, 12923.08],
+        ["Performance Linked Bonus", 8278.85, 99346.15],
+      ];
+      const deductions = [["Employee Deductions", 0, 0]];
+
+      const notes = [
+        `Gratuity is provided as per the Payment of Gratuity Act, 1972, and is payable on completion of the qualifying service period under the Act.`,
+        `The Performance Linked Bonus is variable and is paid at the discretion of the Company, based on performance.`,
+        `Group Medical Insurance premium is borne by the Company.`,
+        `Income tax (TDS), if applicable, will be deducted at source as per the Income Tax Act.`,
+      ];
+
+      // ---------- Helpers ----------
+      const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+      const fmt = (n) =>
+        Number(n).toLocaleString("en-IN", {
+          minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+          maximumFractionDigits: 2,
+        });
+      const parse = (t) => parseFloat(String(t).replace(/[^0-9.]/g, "")) || 0;
+      const isEditing = () => document.body.classList.contains("editing");
+
+      const ones = [
+        "",
+        "One",
+        "Two",
+        "Three",
+        "Four",
+        "Five",
+        "Six",
+        "Seven",
+        "Eight",
+        "Nine",
+        "Ten",
+        "Eleven",
+        "Twelve",
+        "Thirteen",
+        "Fourteen",
+        "Fifteen",
+        "Sixteen",
+        "Seventeen",
+        "Eighteen",
+        "Nineteen",
+      ];
+      const tens = [
+        "",
+        "",
+        "Twenty",
+        "Thirty",
+        "Forty",
+        "Fifty",
+        "Sixty",
+        "Seventy",
+        "Eighty",
+        "Ninety",
+      ];
+      const b100 = (n) =>
+        n < 20
+          ? ones[n]
+          : tens[Math.floor(n / 10)] + (n % 10 ? "-" + ones[n % 10] : "");
+      const b1000 = (n) => {
+        const h = Math.floor(n / 100),
+          r = n % 100;
+        return (
+          (h ? ones[h] + " Hundred" + (r ? " " : "") : "") + (r ? b100(r) : "")
+        );
+      };
+      function toWords(n) {
+        n = Math.round(n);
+        if (n <= 0) return "Zero Only";
+        const p = [];
+        const cr = Math.floor(n / 10000000);
+        n %= 10000000;
+        const lk = Math.floor(n / 100000);
+        n %= 100000;
+        const th = Math.floor(n / 1000);
+        n %= 1000;
+        if (cr) p.push(b1000(cr) + " Crore");
+        if (lk) p.push(b100(lk) + " Lakh");
+        if (th) p.push(b100(th) + " Thousand");
+        if (n) p.push(b1000(n));
+        return p.join(" ") + " Only";
+      }
+
+      function setEditable(root, on) {
+        root
+          .querySelectorAll("[data-e]")
+          .forEach((el) =>
+            el.setAttribute("contenteditable", on ? "true" : "false"),
+          );
+      }
+      function delBtn(fn) {
+        const b = document.createElement("button");
+        b.className = "del";
+        b.type = "button";
+        b.title = "Remove";
+        b.textContent = "×";
+        b.setAttribute("contenteditable", "false");
+        b.onclick = fn;
+        return b;
+      }
+      function refreshMirrors() {
+        const val = {};
+        document
+          .querySelectorAll("[data-src]")
+          .forEach((s) => (val[s.dataset.src] = s.textContent.trim()));
+        document.querySelectorAll("[data-mirror]").forEach((m) => {
+          if (val[m.dataset.mirror] !== undefined)
+            m.textContent = val[m.dataset.mirror];
+        });
+      }
+
+      // ---------- Builders ----------
+      function addTerm(k, v, src, kind) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = '<td class="k" data-e></td><td></td><td class="x"></td>';
+        tr.children[0].textContent = k;
+        const cell = tr.children[1];
+        if (kind === "html") {
+          cell.innerHTML = v;
+          cell.setAttribute("contenteditable", "false");
+          cell.style.fontWeight = "bold";
+        } else {
+          cell.setAttribute("data-e", "");
+          cell.textContent = v;
+          if (src) cell.dataset.src = src;
+          if (kind === "prev") cell.classList.add("prev");
+        }
+        tr.children[2].appendChild(
+          delBtn(() => {
+            tr.remove();
+            recalc();
+          }),
+        );
+        document.getElementById("terms").appendChild(tr);
+        if (isEditing()) setEditable(tr, true);
+      }
+      function addListItem(id, html) {
+        const li = document.createElement("li");
+        const s = document.createElement("span");
+        s.setAttribute("data-e", "");
+        s.innerHTML = html;
+        li.appendChild(s);
+        li.appendChild(delBtn(() => li.remove()));
+        document.getElementById(id).appendChild(li);
+        if (isEditing()) setEditable(li, true);
+      }
+      function addRow(tbodyId, label, m, a) {
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+          '<td data-e></td><td class="r"><span class="amt" data-col="m" data-e></span></td><td class="r"><span class="amt" data-col="a" data-e></span></td><td class="x"></td>';
+        tr.children[0].textContent = label;
+        tr.querySelector('[data-col="m"]').textContent = fmt(m);
+        tr.querySelector('[data-col="a"]').textContent = fmt(a);
+        tr.children[3].appendChild(
+          delBtn(() => {
+            tr.remove();
+            recalc();
+          }),
+        );
+        document.getElementById(tbodyId).appendChild(tr);
+        if (isEditing()) setEditable(tr, true);
+      }
+
+      // ---------- Calculations ----------
+      function colSum(id, col) {
+        let t = 0;
+        document
+          .querySelectorAll("#" + id + ' .amt[data-col="' + col + '"]')
+          .forEach((s) => (t += parse(s.textContent)));
+        return r2(t);
+      }
+      function recalc() {
+        const v = {};
+        ["m", "a"].forEach((c) => {
+          const g = colSum("earn", c),
+            b = colSum("ben", c),
+            d = colSum("ded", c);
+          document.getElementById("gross-" + c).textContent = fmt(g);
+          document.getElementById("ctc-" + c).textContent = fmt(r2(g + b));
+          document.getElementById("net-" + c).textContent = fmt(r2(g - d));
+          v[c] = { ctc: r2(g + b), net: r2(g - d) };
+        });
+        const prevEl = document.querySelector(".prev");
+        const prev = prevEl ? parse(prevEl.textContent) : 0;
+        const inc = r2(v.a.ctc - prev);
+        const pct = prev ? r2((inc / prev) * 100) : 0;
+        const bind = {
+          ctcA: fmt(v.a.ctc),
+          ctcWords: toWords(v.a.ctc),
+          lpa: +(v.a.ctc / 100000).toFixed(2) + " LPA",
+          netM: fmt(v.m.net),
+          netMWords: toWords(v.m.net),
+          prevA: fmt(prev),
+          incAmt: fmt(inc),
+          incPct: fmt(pct),
+        };
+        document
+          .querySelectorAll("[data-bind]")
+          .forEach((el) => (el.textContent = bind[el.dataset.bind]));
+      }
+
+      document.addEventListener("input", (e) => {
+        const t = e.target;
+        if (t.dataset && t.dataset.src) refreshMirrors();
+        if (t.classList && t.classList.contains("prev")) recalc();
+        if (t.classList && t.classList.contains("amt")) {
+          const other = t
+            .closest("tr")
+            .querySelector(
+              '.amt[data-col="' + (t.dataset.col === "m" ? "a" : "m") + '"]',
+            );
+          const val = parse(t.textContent);
+          other.textContent = fmt(
+            r2(t.dataset.col === "m" ? val * 12 : val / 12),
+          );
+          recalc();
+        }
+      });
+      document.addEventListener("focusout", (e) => {
+        const t = e.target;
+        if (
+          t.classList &&
+          (t.classList.contains("amt") || t.classList.contains("prev"))
+        ) {
+          t.textContent = fmt(parse(t.textContent));
+          recalc();
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "Enter" &&
+          e.target.closest &&
+          e.target.closest(".terms td, .grid td, .amt, .lh, .meta, .to")
+        ) {
+          e.preventDefault();
+          e.target.blur();
+        }
+      });
+      document.addEventListener("paste", (e) => {
+        if (e.target.isContentEditable) {
+          e.preventDefault();
+          document.execCommand(
+            "insertText",
+            false,
+            (e.clipboardData || window.clipboardData).getData("text/plain"),
+          );
+        }
+      });
+
+      // ---------- Toolbar ----------
+      const editBtn = document.getElementById("editBtn");
+      editBtn.onclick = () => {
+        const on = !isEditing();
+        document.body.classList.toggle("editing", on);
+        setEditable(document, on);
+        editBtn.textContent = "Edit mode: " + (on ? "ON" : "OFF");
+      };
+      document.getElementById("printBtn").onclick = () => {
+        if (isEditing()) editBtn.click();
+        window.print();
+      };
+
+      let imgTarget = null;
+      const fileIn = document.getElementById("fileIn");
+      document.getElementById("logoBtn").onclick = () => {
+        imgTarget = "logoImg";
+        fileIn.click();
+      };
+      document.getElementById("sigBtn").onclick = () => {
+        imgTarget = "sigImg";
+        fileIn.click();
+      };
+      fileIn.onchange = () => {
+        const f = fileIn.files[0];
+        if (!f || !imgTarget) return;
+        const rd = new FileReader();
+        rd.onload = () => {
+          const img = document.getElementById(imgTarget);
+          img.src = rd.result;
+          img.style.display = "block";
+          if (imgTarget === "logoImg")
+            img.previousElementSibling.style.display = "none";
+        };
+        rd.readAsDataURL(f);
+        fileIn.value = "";
+      };
+
+      document.getElementById("addTerm").onclick = () =>
+        addTerm("New term", "Details");
+      document
+        .querySelectorAll("[data-addlist]")
+        .forEach(
+          (b) =>
+            (b.onclick = () =>
+              addListItem(b.dataset.addlist, "New item. Write the text here.")),
+        );
+      document.querySelectorAll("[data-add]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            addRow(b.dataset.add, "New item", 0, 0);
+            recalc();
+          }),
+      );
+
+      // ---------- Init ----------
+      terms.forEach((t) => addTerm(t[0], t[1], t[2], t[3]));
+      clauses.forEach((c) => addListItem("clauses", c));
+      earnings.forEach((r) => addRow("earn", r[0], r[1], r[2]));
+      benefits.forEach((r) => addRow("ben", r[0], r[1], r[2]));
+      deductions.forEach((r) => addRow("ded", r[0], r[1], r[2]));
+      notes.forEach((n) => addListItem("notes", n));
+      recalc();
+      refreshMirrors();
+    </script>
+  </body>
+</html>
